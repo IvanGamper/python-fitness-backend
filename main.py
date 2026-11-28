@@ -14,12 +14,14 @@ from datetime import datetime, timedelta
 from typing import Literal
 from request_logging import add_request_logging
 from shop_catalog import DEMO_CATALOG, ShopCatalog
+from workout_comments import router as workout_comments_router
 
 resend.api_key = os.getenv("RESEND_API_KEY")
 if not resend.api_key:
     raise RuntimeError("RESEND_API_KEY nicht gesetzt")
 
 app = FastAPI()
+app.include_router(workout_comments_router)
 add_request_logging(app, service="products", path_prefix="/api/v1/products")
 
 app.add_middleware(

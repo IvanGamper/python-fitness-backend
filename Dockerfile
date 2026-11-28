@@ -7,7 +7,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY request_logging.py ./
 
 FROM base AS products
-COPY main.py shop_catalog.py workout_exercises.json ./
+COPY main.py shop_catalog.py workout_comments.py workout_exercises.json ./
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 FROM base AS orders
