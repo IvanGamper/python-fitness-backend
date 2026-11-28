@@ -37,19 +37,23 @@ Bei einer ungültigen API-Antwort stoppt der Import vor dem Schreiben.
 Mit `--url` lässt sich eine andere API-Adresse angeben. Das Schema steht im
 lokal gestarteten Backend unter [FastAPI-Dokumentation](http://127.0.0.1:8000/docs).
 
-## Beide Übungsdienste mit Docker Compose starten
+## Bestellservice und ERP lokal starten
 
-Starte Docker und führe im Backend-Ordner diesen Befehl aus:
+Für neue Testbestellungen zuerst die Produkt-API auf Port 8000 wie oben
+starten. Bestellservice und ERP im Backend-Ordner jeweils in einem eigenen
+PowerShell-Terminal starten.
 
 ```powershell
-docker compose up --build
+.\.venv\Scripts\python.exe -m uvicorn orders_uebung:app --host 127.0.0.1 --port 8001
 ```
 
-- [Produktkatalog](http://127.0.0.1:8100/api/v1/products)
-- [Bestell-API in Swagger](http://127.0.0.1:8101/docs)
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn erp_uebung:app --host 127.0.0.1 --port 8002
+```
 
-Bei `POST /orders` zum Beispiel die Bestellnummer `DOCKER-001`, die SKU
-`PF-SHOULDER-MOBILITY` und die Menge `1` senden. Der Bestellservice erreicht
-den Produktdienst intern über `http://products:8000/api/v1/products`. Seine
-SQLite-Datei liegt im Docker-Volume `orders-data`. So stehen die Bestellungen
-auch nach `docker compose down` und einem erneuten Start zur Verfügung.
+- [Produktkatalog](http://127.0.0.1:8000/api/v1/products)
+- [Bestell-API in Swagger](http://127.0.0.1:8001/docs)
+- [ERP-Aufträge im Browser](http://127.0.0.1:8002/)
+
+Die Windows-Verknüpfung „Python Fitness ERP“ startet Bestellservice und ERP
+bei Bedarf und öffnet die Desktop-App.

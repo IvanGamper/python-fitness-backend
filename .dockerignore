@@ -1,9 +1,0 @@
-*
-!Dockerfile
-!requirements.txt
-!request_logging.py
-!main.py
-!shop_catalog.py
-!workout_comments.py
-!workout_exercises.json
-!orders_uebung.py
